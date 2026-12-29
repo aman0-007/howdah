@@ -1,0 +1,10 @@
+.demo-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; flex: none; padding: 6px 12px; background: var(--gold); color: #1d1404; text-align: center; }
+.demo-bar a { color: inherit; font-weight: 700; }
+.demo-bar :focus-visible { outline-color: #1d1404; }
+.demo { display: flex; flex-direction: column; height: 100dvh; }
+.demo .app { position: static; flex: 1; min-height: 0; }
+
+/* There is nothing to fill in: the demo always opens the same database. */
+.demo #recent, .demo #connect-form > :not(h1, .demo-note, #connect-error, #connect-btn) { display: none; }
+.demo-note { margin-bottom: 14px; color: var(--text-2); }
+.demo #connect-form h1 { margin-bottom: 4px; }

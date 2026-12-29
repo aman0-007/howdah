@@ -11,6 +11,10 @@ const url = process.env.TEST_DATABASE_URL;
 
 test('API', { skip: !url && 'TEST_DATABASE_URL is not set' }, async (t) => {
     const server = app.listen(0, '127.0.0.1');
+    t.after(async () => {
+        await sessions.closeAll();
+        server.close();
+    });
     await new Promise((r) => server.once('listening', r));
     const base = `http://127.0.0.1:${server.address().port}/api`;
     const call = async (path, body, id, raw) => {
@@ -28,12 +32,6 @@ test('API', { skip: !url && 'TEST_DATABASE_URL is not set' }, async (t) => {
     };
     const id = await connect();
     const run = async (sql, opts = {}) => (await call('/query', { sql, ...opts }, opts.id || id)).body;
-
-    t.after(async () => {
-        await run('DROP SCHEMA IF EXISTS "How Dah" CASCADE');
-        await sessions.closeAll();
-        server.close();
-    });
 
     await t.test('refuses requests without a session', async () => {
         const r = await call('/query', { sql: 'select 1' });
@@ -106,7 +104,7 @@ test('API', { skip: !url && 'TEST_DATABASE_URL is not set' }, async (t) => {
     });
 
     await t.test('explorer covers every schema and awkward names', async () => {
-        await run('create schema "How Dah"; create table "How Dah"."Ta/ble?"(id int primary key, "N" varchar(5) not null); create view "How Dah".v as select 1 a');
+        await run('drop schema if exists "How Dah" cascade; create schema "How Dah"; create table "How Dah"."Ta/ble?"(id int primary key, "N" varchar(5) not null); create view "How Dah".v as select 1 a');
         const { body: tables } = await call('/tables', undefined, id);
         assert.ok(tables.some((x) => x.schema === 'How Dah' && x.name === 'v' && x.kind === 'view'));
         assert.ok(!tables.some((x) => x.schema.startsWith('pg_')));
@@ -115,6 +113,7 @@ test('API', { skip: !url && 'TEST_DATABASE_URL is not set' }, async (t) => {
             { name: 'id', type: 'integer', notNull: true, primaryKey: true },
             { name: 'N', type: 'character varying(5)', notNull: true, primaryKey: false },
         ]);
+        await run('drop schema "How Dah" cascade');
     });
 
     await t.test('a running query can be cancelled; a second one is refused', async () => {

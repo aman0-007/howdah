@@ -1,4 +1,4 @@
-const { builtins } = require('pg').types;
+const builtins = require('pg-types/lib/builtins');
 
 const TYPE_NAMES = new Map(Object.entries(builtins).map(([name, oid]) => [oid, name.toLowerCase()]));
 const COPY = /^(?:\s|--[^\n]*\n|\/\*[\s\S]*?\*\/)*copy\b/i;
@@ -154,7 +154,7 @@ class Statement {
 
     handleCopyData(msg) {
         if (!this.current) this.start([{ name: 'copy', type: 'text' }]);
-        this.addRow([msg.chunk.toString('utf8').replace(/\n$/, '')]);
+        this.addRow([new TextDecoder().decode(msg.chunk).replace(/\n$/, '')]);
     }
 
     handleError(err) {

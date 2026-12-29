@@ -1,3 +1,6 @@
+/** The demo build swaps this file for one that has sample details here. */
+export const demo = null;
+
 let sessionId = null;
 let config = null;
 let reconnecting = null;

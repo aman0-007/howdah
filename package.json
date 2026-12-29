@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/server.js",
     "start:lan": "node src/server.js --lan",
-    "test": "node --test"
+    "test": "node --test",
+    "build:demo": "node scripts/build-demo.js"
   },
   "keywords": [
     "postgresql",
@@ -14,17 +15,28 @@
     "sql",
     "client"
   ],
-  "license": "ISC",
+  "license": "UNLICENSED",
   "dependencies": {
     "codemirror": "^5.65.21",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "pg": "^8.22.0",
     "pg-connection-string": "^2.14.1",
-    "ssh2": "^2.0.0"
+    "ssh2": "^2.0.0",
+    "pg-types": "^2.2.0"
   },
   "private": true,
   "engines": {
     "node": ">=20"
-  }
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "esbuild": "^0.28.2"
+  },
+  "homepage": "https://aman0-007.github.io/howdah/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aman0-007/howdah.git"
+  },
+  "bugs": "https://github.com/aman0-007/howdah/issues"
 }

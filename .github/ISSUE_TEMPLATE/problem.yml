@@ -1,0 +1,24 @@
+name: Problem
+description: Something in Howdah is wrong or does not work
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Say what you did, what happened and what you expected. Please leave out passwords and connection strings.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Howdah on my computer
+        - The live demo
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device and PostgreSQL version
+      placeholder: Chrome on Android, PostgreSQL 17

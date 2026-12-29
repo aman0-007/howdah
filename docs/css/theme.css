@@ -1,0 +1,51 @@
+:root {
+    color-scheme: dark;
+
+    --ink-0: #0e1719;
+    --ink-1: #142023;
+    --ink-2: #1c2b2f;
+    --ink-3: #273a3f;
+    --line: #26373b;
+    --line-strong: #46605f;
+
+    --text: #ece7dc;
+    --text-2: #a9b6b3;
+    --text-3: #82928f;
+
+    --gold: #f2a93b;
+    --gold-hover: #ffbd59;
+    --gold-soft: rgb(242 169 59 / 16%);
+    --teal: #4fc9b7;
+    --red: #ff8272;
+    --red-soft: rgb(255 130 114 / 14%);
+
+    --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+    --sidebar-width: 260px;
+    --editor-height: 30%;
+    --control: 30px;
+}
+
+@media (pointer: coarse) { :root { --control: 40px; } }
+/* A phone on its side has little height to spare. */
+@media (pointer: coarse) and (max-height: 480px) { :root { --control: 32px; } }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { font: 13px/1.45 var(--font-ui); background: var(--ink-0); color: var(--text); -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; opacity: .6; }
+ul { list-style: none; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+* { scrollbar-color: var(--ink-3) transparent; scrollbar-width: thin; }
+::selection { background: rgb(79 201 183 / 32%); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}

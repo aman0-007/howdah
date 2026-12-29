@@ -169,10 +169,11 @@ async function start() {
     window.addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
 
     connectScreen.show();
-    const active = store.getActive();
+    const active = api.demo?.form || store.getActive();
     if (active) {
         connectScreen.fill(active);
         await connectScreen.submit();
+        if (api.demo && store.getActive() && editor.offer(api.demo.sql)) runEditor();
     }
 }
 
