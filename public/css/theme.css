@@ -1,35 +1,51 @@
 :root {
-    /* Sophisticated Dark Theme (VS Code / JetBrains inspired) */
-    --bg-base: #111111;         /* Deep background for panels */
-    --bg-surface: #181818;      /* Slightly lighter for sidebar/headers */
-    --bg-elevated: #222222;     /* Hover states */
-    
-    --border-subtle: #2b2b2b;
-    --border-focus: #404040;
-    
-    --text-primary: #e0e0e0;
-    --text-secondary: #888888;
-    --text-muted: #555555;
-    
-    --accent-blue: #2f81f7;
-    --accent-blue-hover: #1f6feb;
-    --accent-blue-bg: rgba(47, 129, 247, 0.15);
-    
-    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    color-scheme: dark;
+
+    --ink-0: #0e1719;
+    --ink-1: #142023;
+    --ink-2: #1c2b2f;
+    --ink-3: #273a3f;
+    --line: #26373b;
+    --line-strong: #46605f;
+
+    --text: #ece7dc;
+    --text-2: #a9b6b3;
+    --text-3: #82928f;
+
+    --gold: #f2a93b;
+    --gold-hover: #ffbd59;
+    --gold-soft: rgb(242 169 59 / 16%);
+    --teal: #4fc9b7;
+    --red: #ff8272;
+    --red-soft: rgb(255 130 114 / 14%);
+
+    --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+    --sidebar-width: 260px;
+    --editor-height: 30%;
+    --control: 30px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+@media (pointer: coarse) { :root { --control: 40px; } }
+/* A phone on its side has little height to spare. */
+@media (pointer: coarse) and (max-height: 480px) { :root { --control: 32px; } }
 
-body {
-    font-family: var(--font-ui);
-    background-color: var(--bg-base);
-    color: var(--text-primary);
-    overflow: hidden;
-    font-size: 13px; /* Professional IDE standard */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { font: 13px/1.45 var(--font-ui); background: var(--ink-0); color: var(--text); -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; opacity: .6; }
+ul { list-style: none; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+* { scrollbar-color: var(--ink-3) transparent; scrollbar-width: thin; }
+::selection { background: rgb(79 201 183 / 32%); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-
-::-webkit-scrollbar { width: 12px; height: 12px; }
-::-webkit-scrollbar-track { background: var(--bg-base); }
-::-webkit-scrollbar-thumb { background: #333; border: 3px solid var(--bg-base); border-radius: 6px; }
-::-webkit-scrollbar-thumb:hover { background: #555; }

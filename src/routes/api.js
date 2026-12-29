@@ -1,12 +1,13 @@
 const express = require('express');
-const router = express.Router();
-const dbController = require('../controllers/dbController');
+const db = require('../controllers/dbController');
 
-router.post('/connect', dbController.connectDB);
-router.post('/disconnect', dbController.disconnectDB);
-router.get('/db-name', dbController.getDbName);
-router.get('/tables', dbController.getTables);
-router.get('/columns/:table', dbController.getColumns);
-router.post('/query', dbController.executeQuery);
+const router = express.Router();
+
+router.post('/connect', db.connect);
+router.post('/disconnect', db.disconnect);
+router.get('/tables', db.requireSession, db.getTables);
+router.get('/columns', db.requireSession, db.getColumns);
+router.post('/query', db.requireSession, db.executeQuery);
+router.post('/cancel', db.requireSession, db.cancelQuery);
 
 module.exports = router;

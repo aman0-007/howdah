@@ -1,67 +1,83 @@
-export function initResizers() {
-    // Horizontal Resizer (Sidebar)
-    const sidebar = document.getElementById('sidebar');
-    const resizerH = document.getElementById('resizer-sidebar');
-    let x, y, w, h;
+import { $ } from './dom.js';
+import { getPref, setPref } from './store.js';
 
-    const rsPointerUpH = () => {
-        document.removeEventListener('pointermove', rsPointerMoveH);
-        document.removeEventListener('pointerup', rsPointerUpH);
-        resizerH.classList.remove('is-resizing');
+const mobile = matchMedia('(max-width: 768px)');
+
+/** A drag- and arrow-key-operated splitter that stores its size in a CSS variable. */
+function splitter(handle, { axis, variable, pref, read, max, min }) {
+    const apply = (size) => {
+        const value = Math.round(Math.max(min, Math.min(size, max())));
+        document.documentElement.style.setProperty(variable, `${value}px`);
+        handle.setAttribute('aria-valuenow', value);
+        return value;
     };
+    const saved = getPref(pref, null);
+    if (typeof saved === 'number') apply(saved);
 
-    const rsPointerMoveH = (e) => {
-        if (window.innerWidth <= 768) {
-            // Mobile: Dragging up/down changes HEIGHT
-            const dy = e.clientY - y;
-            sidebar.style.height = `${h + dy}px`;
-            sidebar.style.width = '100%'; 
-            sidebar.style.flex = 'none';
-        } else {
-            // Desktop: Dragging left/right changes WIDTH
-            const dx = e.clientX - x;
-            sidebar.style.width = `${w + dx}px`;
-            sidebar.style.height = '100%'; 
-            sidebar.style.flex = 'none';
-        }
-    };
+    handle.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        handle.setPointerCapture(event.pointerId);
+        handle.classList.add('is-resizing');
+        const start = event[axis];
+        const size = read();
+        let value = size;
+        const move = (e) => { value = apply(size + e[axis] - start); };
+        const stop = () => {
+            handle.classList.remove('is-resizing');
+            handle.removeEventListener('pointermove', move);
+            handle.removeEventListener('lostpointercapture', stop);
+            setPref(pref, value);
+        };
+        handle.addEventListener('pointermove', move);
+        handle.addEventListener('lostpointercapture', stop);
+    });
+    handle.addEventListener('keydown', (event) => {
+        const step = { ArrowLeft: -16, ArrowUp: -16, ArrowRight: 16, ArrowDown: 16 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        setPref(pref, apply(read() + step));
+    });
+}
 
-    // Upgraded from mousedown to pointerdown
-    resizerH.addEventListener('pointerdown', (e) => {
-        e.preventDefault(); // Crucial for mobile touch dragging
-        x = e.clientX;
-        y = e.clientY;
-        w = sidebar.getBoundingClientRect().width;
-        h = sidebar.getBoundingClientRect().height;
-        resizerH.classList.add('is-resizing');
-        document.addEventListener('pointermove', rsPointerMoveH);
-        document.addEventListener('pointerup', rsPointerUpH);
+export function closeDrawer() {
+    $('sidebar').classList.remove('is-open');
+    $('scrim').hidden = true;
+    $('menu-btn').setAttribute('aria-expanded', 'false');
+    syncDrawer();
+}
+
+function openDrawer() {
+    $('sidebar').classList.add('is-open');
+    $('scrim').hidden = false;
+    $('menu-btn').setAttribute('aria-expanded', 'true');
+    syncDrawer();
+    $('menu-close').focus();
+}
+
+function syncDrawer() {
+    const open = $('sidebar').classList.contains('is-open');
+    $('sidebar').inert = mobile.matches && !open;
+    $('workspace').inert = mobile.matches && open;
+}
+
+export function init() {
+    splitter($('resizer-sidebar'), {
+        axis: 'clientX', variable: '--sidebar-width', pref: 'sidebarWidth', min: 180,
+        max: () => Math.max(180, Math.min(560, innerWidth * 0.5)),
+        read: () => $('sidebar').getBoundingClientRect().width,
+    });
+    splitter($('resizer-editor'), {
+        axis: 'clientY', variable: '--editor-height', pref: 'editorHeight', min: 100,
+        max: () => Math.max(100, $('workspace').clientHeight - 140 || innerHeight * 0.6),
+        read: () => $('editor-pane').getBoundingClientRect().height,
     });
 
-    // Vertical Resizer (Editor Pane)
-    const editorPane = document.getElementById('editor-pane');
-    const resizerV = document.getElementById('resizer-editor');
-    let yV, hV;
-
-    const rsPointerUpV = () => {
-        document.removeEventListener('pointermove', rsPointerMoveV);
-        document.removeEventListener('pointerup', rsPointerUpV);
-        resizerV.classList.remove('is-resizing');
-    };
-
-    const rsPointerMoveV = (e) => {
-        const dy = e.clientY - yV;
-        editorPane.style.height = `${hV + dy}px`;
-        editorPane.style.flex = 'none';
-    };
-
-    // Upgraded from mousedown to pointerdown
-    resizerV.addEventListener('pointerdown', (e) => {
-        e.preventDefault(); // Crucial for mobile touch dragging
-        yV = e.clientY;
-        hV = editorPane.getBoundingClientRect().height;
-        resizerV.classList.add('is-resizing');
-        document.addEventListener('pointermove', rsPointerMoveV);
-        document.addEventListener('pointerup', rsPointerUpV);
+    $('menu-btn').addEventListener('click', openDrawer);
+    $('menu-close').addEventListener('click', () => { closeDrawer(); $('menu-btn').focus(); });
+    $('scrim').addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && $('sidebar').classList.contains('is-open')) { closeDrawer(); $('menu-btn').focus(); }
     });
+    mobile.addEventListener('change', closeDrawer);
+    syncDrawer();
 }

@@ -1,0 +1,14 @@
+{
+  "name": "Howdah",
+  "short_name": "Howdah",
+  "description": "A PostgreSQL client for desktop and mobile browsers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e1719",
+  "theme_color": "#0e1719",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

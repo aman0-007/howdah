@@ -1,19 +1,30 @@
 {
-  "name": "my-db-client",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "howdah",
+  "version": "2.0.0",
+  "description": "A PostgreSQL client for desktop and mobile browsers",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "start:lan": "node src/server.js --lan",
+    "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "postgresql",
+    "database",
+    "sql",
+    "client"
+  ],
   "license": "ISC",
   "dependencies": {
+    "codemirror": "^5.65.21",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "pg": "^8.22.0",
-    "tunnel-ssh": "^5.2.0"
+    "pg-connection-string": "^2.14.1",
+    "ssh2": "^2.0.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
   }
 }
